@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -156,6 +155,38 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 .travel-link-btn:active {
   background: #DFE5D9;
 }
+
+/* ===== 長輩友善：放大字體與按鈕 ===== */
+body{font-size:17px}
+.subtitle{font-size:16px}
+.btn{font-size:17px;padding:12px 20px}
+.btn.small{font-size:15px;padding:9px 14px}
+.linkbtn{font-size:15px}
+.tab{font-size:16px;padding:10px 16px}
+.navcard strong{font-size:20px}
+.navcard small{font-size:15px}
+.place-body h3{font-size:19px}
+.place-body p{font-size:15px}
+.tag{font-size:13px}
+.stop h3{font-size:18px}
+.stop p{font-size:15px}
+.time{font-size:14px}
+input,textarea,select{font-size:18px;padding:12px}
+.field label{font-size:16px}
+.task{padding:14px 16px}
+.task input{width:26px;height:26px}
+.task-name{font-size:18px}
+.toast{font-size:17px}
+@media(max-width:750px){
+ .place-body h3{font-size:17px}
+ .stop{grid-template-columns:56px 1fr}
+}
+/* 景點收藏的大按鈕 */
+.big-add{display:block;width:100%;margin:0 0 18px;font-size:20px;padding:16px;border-radius:16px}
+/* 新增景點表單：更多選項 */
+.more-options{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:4px 14px;background:#fbfaf3}
+.more-options summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--green);font-size:16px}
+.modal-actions .btn{flex:1}
 </style>
 
 <link
@@ -200,7 +231,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
    <div class="pills">
     <span class="pill">📍日本・福岡 </span>
     <span class="pill"> 4 天 3 夜 </span>
-    <span class="pill"> 租車自駕 </span>
+    <span class="pill"> 應該是租車自駕 </span>
    </div>
   
   </div>
@@ -220,7 +251,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
   font-weight:700;
   line-height:1.8;
 ">
-  （機票還沒買😂）
+  （緊張刺激）
 </small></div>
   
 
@@ -239,16 +270,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
   特別感謝Richard Lin爸爸贊助商務艙
 </small>
 
-
-  
-<a
-  class="travel-link-btn"
-  href="https://tw.trip.com/flights/showfarefirst?dcity=tpe&amp;acity=fuk&amp;ddate=2026-12-21&amp;rdate=2026-12-24&amp;triptype=rt&amp;class=c&amp;quantity=5&amp;curr=TWD"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  ✈️ Trip.com 查詢來回機票 ↗
-</a>
 
   </div>
 </div>
@@ -331,9 +352,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 
 <section class="page" id="favoritesPage">
  <div class="section-head">
-  <div><h2>景點收藏</h2><p class="subtitle">增加了設定密碼功能！可以編輯或刪除🤩</p></div>
-  <button class="btn small" id="addPlace">＋ 新增景點</button>
+  <div><h2>景點收藏</h2><p class="subtitle">看到想去的地方，按下面的按鈕寫下名字就好！</p></div>
  </div>
+ <button class="btn big-add" id="addPlace">＋ 我想去這裡</button>
  <div class="tabs">
   <button class="tab active" data-filter="saved">♥ 已收藏 <span id="savedCount">0</span></button>
   <button class="tab" data-filter="all">全部景點</button>
@@ -414,9 +435,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
   </div>
   <form id="placeForm">
    <div class="field">
-    <label for="pTitle">景點名稱</label>
-    <input id="pTitle" required maxlength="200">
+    <label for="pTitle">想去哪裡？寫下名字就好</label>
+    <input id="pTitle" required maxlength="200" placeholder="例如：太宰府天滿宮、一蘭拉麵">
    </div>
+   <details class="more-options" id="moreOptions">
+   <summary>更多選項（可以不填）</summary>
    <div class="field">
     <label for="pDesc">景點介紹</label>
     <textarea id="pDesc"></textarea>
@@ -439,14 +462,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
     <input id="pImage" type="file" accept="image/jpeg,image/png,image/webp">
     <img id="pImagePreview" alt="預覽" style="display:none;width:100%;max-height:200px;object-fit:cover;border-radius:12px">
    </div>
-   <div class="field" id="placePasswordField">
-    <label for="pPassword" id="placePasswordLabel">設定景點管理密碼（1~8碼）</label>
-    <input id="pPassword" type="password" minlength="1" maxlength="8" autocomplete="new-password" placeholder="請記住密碼">
-   </div>
-   <div class="note" id="passwordNotice">每個景點使用自己的密碼，編輯或刪除時需要輸入。</div>
+   </details>
    <div class="modal-actions">
     <button class="btn light" type="button" id="cancelPlaceModal">取消</button>
-    <button class="btn" type="submit" id="placeSubmitBtn">新增景點</button>
+    <button class="btn" type="submit" id="placeSubmitBtn">加進去！</button>
    </div>
   </form>
  </div>
@@ -476,6 +495,8 @@ const SUPABASE_URL="https://bnywfheecgrcdrexxayd.supabase.co";
 const SUPABASE_KEY="sb_publishable_4XLh23ko9Aph0Q61vqNq7w_fG6pDGiX";
 const ADMIN_USER_ID="12c4d579-650f-4f2d-b5cd-3d796905217f";
 const DEFAULT_IMAGE="黑人.png";
+// 長輩不用輸入密碼：新增景點時自動帶這組共用密碼（1~8 碼）
+const PLACE_PASSWORD="tabi2026";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
@@ -677,8 +698,10 @@ function renderFavorites(){
       <p>${esc(p.description||"還沒寫介紹")}</p>
       <div class="place-footer">
        <a class="linkbtn" href="${esc(mapUrl(p.map||p.title))}" target="_blank" rel="noopener">看地圖 ↗</a>
+       ${isAdmin?`
        <button class="linkbtn" data-edit-place="${esc(p.id)}">編輯</button>
        <button class="linkbtn" data-delete-place="${esc(p.id)}">刪除</button>
+       `:""}
       </div>
      </div>
     </article>`;
@@ -713,16 +736,8 @@ function renderFavorites(){
    const place=favorites.find(p=>String(p.id)===id);
    if(!place)return;
 
-   let password="";
-   if(!isAdmin){
-    const answer=prompt("請輸入「"+place.title+"」的景點管理密碼：");
-    if(answer===null)return;
-    password=answer;
-    if(!password){
-     toast("請輸入景點管理密碼");
-     return;
-    }
-   }
+   if(!requireAdmin())return;
+   const password="";
 
    if(!confirm("確定刪除「"+place.title+"」嗎？"))return;
 
@@ -764,39 +779,21 @@ function closePlace(){
  $("placeBackdrop").classList.remove("open");
  clearPreview();
  editingPlaceId=null;
- $("pPassword").value="";
-}
-
-function configurePlacePassword(editing){
- const field=$("placePasswordField");
- const input=$("pPassword");
-
- input.value="";
- field.style.display=editing&&isAdmin?"none":"";
- input.required=!(editing&&isAdmin);
-
- if(editing){
-  $("placePasswordLabel").textContent="輸入此景點的管理密碼";
-  $("passwordNotice").textContent=isAdmin
-   ?"管理者可直接修改景點，不需要輸入密碼。"
-   :"請輸入新增這個景點時設定的密碼。";
- }else{
-  $("placePasswordLabel").textContent="設定景點管理密碼（1~8 碼）";
-  $("passwordNotice").textContent="請記住這組密碼！！編輯或刪除這個景點時，都需要使用相同密碼。";
- }
 }
 
 function openNewPlace(){
  editingPlaceId=null;
  $("placeForm").reset();
  clearPreview();
- $("placeModalTitle").textContent="新增景點";
- $("placeSubmitBtn").textContent="新增景點";
- configurePlacePassword(false);
+ $("moreOptions").open=false;
+ $("placeModalTitle").textContent="我想去這裡";
+ $("placeSubmitBtn").textContent="加進去！";
  $("placeBackdrop").classList.add("open");
+ setTimeout(()=>$("pTitle").focus(),50);
 }
 
 function openEditPlace(id){
+ if(!requireAdmin())return;
  const p=favorites.find(x=>String(x.id)===String(id));
  if(!p)return toast("找不到景點");
 
@@ -819,7 +816,7 @@ function openEditPlace(id){
  $("pImagePreview").src=p.image||DEFAULT_IMAGE;
  $("pImagePreview").style.display="block";
 
- configurePlacePassword(true);
+ $("moreOptions").open=true;
  $("placeBackdrop").classList.add("open");
 }
 
@@ -877,14 +874,9 @@ $("placeForm").onsubmit=async e=>{
  if(!title)return;
 
  const editing=editingPlaceId!==null;
- const password=$("pPassword").value;
-
- if(!editing||!isAdmin){
-  if(password.length<1||password.length>8){
-   toast("景點管理密碼必須為 1~8 碼");
-   return;
-  }
- }
+ if(editing&&!requireAdmin())return;
+ // 新增時自動使用共用密碼；管理者修改時不需要密碼
+ const password=editing?"":PLACE_PASSWORD;
 
  const file=$("pImage").files?.[0];
 
