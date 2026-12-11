@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f5e8">
-<title>旅序 Tabi.｜福岡</title>
+<title>林老杯去哪玩｜福岡</title>
 <style>
 #countdown {
   color: #C94C4C;
@@ -187,6 +187,7 @@ input,textarea,select{font-size:18px;padding:12px}
 .more-options{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:4px 14px;background:#fbfaf3}
 .more-options summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--green);font-size:16px}
 .modal-actions .btn{flex:1}
+@media(max-width:750px){.page-title{visibility:hidden}}
 </style>
 
 <link
@@ -204,7 +205,7 @@ input,textarea,select{font-size:18px;padding:12px}
 
 <header>
  <div class="top">
-  <div class="brand" id="homeLogo"><span class="logo">旅</span>旅序 Tabi.</div>
+  <div class="brand" id="homeLogo"><span class="logo">林</span>林老杯去哪玩</div>
   <button class="btn light small" id="backBtn" hidden>← 回首頁</button>
   <span class="page-title" id="pageTitle"></span>
   <button class="btn light small" id="loginToggle">登入</button>
@@ -328,12 +329,12 @@ input,textarea,select{font-size:18px;padding:12px}
   <h2>想看什麼？</h2>
   <p class="subtitle">要找的資訊應該都在這。</p>
   <div class="cards">
-   <button class="navcard" data-go="itinerary"><span class="emoji">▦</span><strong>每日行程</strong><small>四天要去哪裡 </small></button>
-   <button class="navcard" data-go="favorites"><span class="emoji">♡</span><strong>景點收藏</strong><small>想去的先存起來 </small></button>
-   <button class="navcard" data-go="preparation"><span class="emoji">☑</span><strong>行前準備</strong><small>出發前確認一下 </small></button>
-   <button class="navcard" data-go="orders"><span class="emoji">▤</span><strong>機票＆訂單</strong><small>機票跟訂單都在這 </small></button>
-   <button class="navcard" data-go="weather"><span class="emoji">☀</span><strong>福岡天氣</strong><small>出發前看看天氣 </small></button>
-   <button class="navcard" data-go="transport"><span class="emoji">⌖</span><strong>交通地圖</strong><small>路線跟導航看這裡 </small></button>
+   <button class="navcard" data-go="itinerary"><span class="emoji">▦</span><strong>每日行程</strong><small>四天要去哪裡</small></button>
+   <button class="navcard" data-go="favorites"><span class="emoji">♡</span><strong>景點收藏</strong><small>想去的先存起來</small></button>
+   <button class="navcard" data-go="preparation"><span class="emoji">☑</span><strong>行前準備</strong><small>出發前確認一下</small></button>
+   <button class="navcard" data-go="orders"><span class="emoji">▤</span><strong>機票＆訂單</strong><small>機票跟訂單都在這</small></button>
+   <button class="navcard" data-go="weather"><span class="emoji">☀</span><strong>福岡天氣</strong><small>出發前看看天氣</small></button>
+   <button class="navcard" data-go="transport"><span class="emoji">⌖</span><strong>交通地圖</strong><small>路線跟導航看這裡</small></button>
   </div>
  </div>
 </section>
@@ -403,7 +404,7 @@ input,textarea,select{font-size:18px;padding:12px}
  </div>
  <div class="section panel">
   <h3>🎟️ 阿蘇火山＋高千穗遊船套票</h3>
-  <a href="https://s.klook.com/c/xXW4pGdNX6" target="_blank" rel="noopener">查看 Klook 套票 ↗</a>
+  <a href="https://s.klook.com/c/xXW4pGdNX6" target="_blank" rel="noopener">查看 Klook 套票</a>
  </div>
 </section>
 
@@ -417,15 +418,15 @@ input,textarea,select{font-size:18px;padding:12px}
  <h2>交通/地圖</h2>
  <p class="subtitle">也許會用到一些資訊</p>
  <div class="transport">
-  <div class="transport-card"><h3>🗺️ Google Maps</h3><a href="https://www.google.com/maps/search/Fukuoka/" target="_blank" rel="noopener">開啟地圖 ↗</a></div>
-  <div class="transport-card"><h3>🚇 福岡地下鐵</h3><a href="https://subway.city.fukuoka.lg.jp/eng/" target="_blank" rel="noopener">官方網站 ↗</a></div>
-  <div class="transport-card"><h3>🚆 JR 九州</h3><a href="https://www.jrkyushu.co.jp/english/" target="_blank" rel="noopener">官方網站 ↗</a></div>
+  <div class="transport-card"><h3>🗺️ Google Maps</h3><a href="https://www.google.com/maps/search/Fukuoka/" target="_blank" rel="noopener">開啟地圖</a></div>
+  <div class="transport-card"><h3>🚇 福岡地下鐵</h3><a href="https://subway.city.fukuoka.lg.jp/eng/" target="_blank" rel="noopener">官方網站</a></div>
+  <div class="transport-card"><h3>🚆 JR 九州</h3><a href="https://www.jrkyushu.co.jp/english/" target="_blank" rel="noopener">官方網站</a></div>
  </div>
 </section>
 
 </main>
 
-<footer>旅序 Tabi. · Designed by JT Lin<br><span id="status">正在連線…</span></footer>
+<footer>林老杯去哪玩 · Designed by JT Lin<br><span id="status">正在連線…</span></footer>
 
 <div class="modal-bg" id="placeBackdrop">
  <div class="modal">
@@ -436,7 +437,7 @@ input,textarea,select{font-size:18px;padding:12px}
   <form id="placeForm">
    <div class="field">
     <label for="pTitle">想去哪裡？寫下名字就好</label>
-    <input id="pTitle" required maxlength="200" placeholder="例如：太宰府天滿宮">
+    <input id="pTitle" required maxlength="200" placeholder="例如：太宰府天滿宮、一蘭拉麵">
    </div>
    <details class="more-options" id="moreOptions">
    <summary>更多選項（可以不填）</summary>
@@ -646,7 +647,7 @@ function renderDay(){
      <h3>${esc(item.title)}</h3>
      <p>${esc(item.description||"")}</p>
      <div class="actions">
-      <a class="linkbtn" href="${esc(mapUrl(item.map||item.title))}" target="_blank" rel="noopener">地圖 ↗</a>
+      <a class="linkbtn" href="${esc(mapUrl(item.map||item.title))}" target="_blank" rel="noopener">📍 看地圖</a>
       ${isAdmin?`
        <button class="linkbtn" data-edit-stop="${esc(item.id)}">編輯</button>
        <button class="linkbtn" data-delete-stop="${esc(item.id)}">刪除</button>
@@ -697,7 +698,7 @@ function renderFavorites(){
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.description||"還沒寫介紹")}</p>
       <div class="place-footer">
-       <a class="linkbtn" href="${esc(mapUrl(p.map||p.title))}" target="_blank" rel="noopener">看地圖 ↗</a>
+       <a class="linkbtn" href="${esc(mapUrl(p.map||p.title))}" target="_blank" rel="noopener">📍 看地圖</a>
        ${isAdmin?`
        <button class="linkbtn" data-edit-place="${esc(p.id)}">編輯</button>
        <button class="linkbtn" data-delete-place="${esc(p.id)}">刪除</button>
