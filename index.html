@@ -155,6 +155,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 .travel-link-btn:active {
   background: #DFE5D9;
 }
+.ph-group{margin-top:26px}
+.ph-group h3{margin:0 0 10px;font-size:20px}
+.ph-list{display:grid;gap:10px}
+.ph-btn{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink)}
+.ph-btn:active{background:#eef1e9}
+.ph-zh{display:block;font-size:15px;color:var(--muted)}
+.ph-ja{display:block;font-size:19px;font-weight:700;margin-top:3px;line-height:1.5}
+.ph-ro{display:block;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
+.ph-kr{display:block;font-size:18px;font-weight:700;color:#4a6a86;margin-top:6px;line-height:1.6}
+.ph-full .ph-full-kr{font-size:clamp(26px,7vw,38px);font-weight:700;color:#4a6a86;margin-top:22px;line-height:1.6}
+.ph-full .ph-full-ro{font-size:16px;color:var(--muted);margin-top:8px}
+.ph-full{position:fixed;inset:0;z-index:80;background:#fffdf7;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px}
+.ph-full.open{display:flex}
+.ph-full .ph-full-zh{font-size:20px;color:var(--muted);margin-bottom:18px}
+.ph-full .ph-full-ja{font-size:clamp(34px,9vw,56px);font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.ph-full button{margin-top:36px}
 
 /* ===== 長輩友善：放大字體與按鈕 ===== */
 body{font-size:17px}
@@ -334,7 +350,7 @@ input,textarea,select{font-size:18px;padding:12px}
    <button class="navcard" data-go="preparation"><span class="emoji">☑</span><strong>行前準備</strong><small>出發前確認一下</small></button>
    <button class="navcard" data-go="orders"><span class="emoji">▤</span><strong>機票＆訂單</strong><small>機票跟訂單都在這</small></button>
    <button class="navcard" data-go="weather"><span class="emoji">☀</span><strong>福岡天氣</strong><small>出發前看看天氣</small></button>
-   <button class="navcard" data-go="transport"><span class="emoji">⌖</span><strong>交通地圖</strong><small>路線跟導航看這裡</small></button>
+   <button class="navcard" data-go="transport"><span class="emoji">🗣️</span><strong>日文會話</strong><small>搭車、吃飯、購物、求助用</small></button>
   </div>
  </div>
 </section>
@@ -405,6 +421,20 @@ input,textarea,select{font-size:18px;padding:12px}
  <div class="section panel">
   <h3>🎟️ 阿蘇火山＋高千穗遊船套票</h3>
   <a href="https://s.klook.com/c/xXW4pGdNX6" target="_blank" rel="noopener">查看 Klook 套票</a>
+  <p style="margin:14px 0 4px"><strong>12/23（三）集合資訊</strong></p>
+  <p style="margin:4px 0">📍 <a href="https://www.google.com/maps/search/?api=1&query=%E7%BE%85%E6%A3%AE+%E7%A6%8F%E5%B2%A1%E6%9D%B1%E6%96%B9%E9%A3%AF%E5%BA%97" target="_blank" rel="noopener">羅森（Lawson）福岡東方飯店前</a></p>
+  <p style="margin:4px 0">🕖 7:50 集合（要提前 10 分鐘到），8:00 準時出發</p>
+  <p style="margin:4px 0">🚌 阿蘇山 30 分鐘 → 草千里 1 小時（午餐自理）→ 高千穗峽 30 分鐘 → 高千穗遊船 30 分鐘</p>
+  <p style="margin:4px 0">🏁 18:00 回到博多站筑紫口</p>
+  <p style="margin:12px 0 4px"><strong>要注意</strong></p>
+  <p style="margin:4px 0">・阿蘇火山如果還是關閉，會改去上色見熊野座神社，費用不退。</p>
+  <p style="margin:4px 0">・高千穗峽步道階梯多，要穿好走的鞋。山區很冷，帶暖暖包。</p>
+  <p style="margin:4px 0">・遊船一艘最多 3 人，會跟其他旅客拼船。</p>
+  <p style="margin:4px 0">・12/20 00:00 前可以免費取消。</p>
+  <p style="margin:4px 0">・颱風或暴風雪的話，主辦方會在 12/22 當地時間 18:00 前通知是否取消，請留意 Email。</p>
+  <p style="margin:12px 0 6px"><strong>憑證 QR code</strong>（當天給司機或導遊掃）</p>
+  <img src="./klook-qr.png" alt="Klook 憑證 QR code" style="display:block;width:100%;max-width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px">
+  <p style="margin:6px 0;color:var(--muted)">山區可能沒有訊號，請先把這個 QR code 截圖存在手機裡。</p>
  </div>
 </section>
 
@@ -415,12 +445,21 @@ input,textarea,select{font-size:18px;padding:12px}
 </section>
 
 <section class="page" id="transportPage">
- <h2>交通/地圖</h2>
- <p class="subtitle">也許會用到一些資訊</p>
- <div class="transport">
-  <div class="transport-card"><h3>🗺️ Google Maps</h3><a href="https://www.google.com/maps/search/Fukuoka/" target="_blank" rel="noopener">開啟地圖</a></div>
-  <div class="transport-card"><h3>🚇 福岡地下鐵</h3><a href="https://subway.city.fukuoka.lg.jp/eng/" target="_blank" rel="noopener">官方網站</a></div>
-  <div class="transport-card"><h3>🚆 JR 九州</h3><a href="https://www.jrkyushu.co.jp/english/" target="_blank" rel="noopener">官方網站</a></div>
+ <h2>日文會話</h2>
+ <p class="subtitle">不會日文也沒關係：點一下句子放大給對方看，或照著藍色的字唸。</p>
+
+ <div class="panel">
+  <h3>🚕 搭計程車給司機看</h3>
+  <p style="margin:6px 0">請讓司機載我們到民宿（梅光園）：</p>
+  <p style="font-size:21px;line-height:1.6;margin:8px 0;font-weight:700">福岡県福岡市中央区梅光園<br><span style="white-space:nowrap">2-9-10</span></p>
+  <p style="font-size:18px;margin:6px 0">この住所までお願いします。</p>
+  <p style="font-size:17px;margin:2px 0 6px;font-weight:700;color:#4a6a86">🗣️ 摳諾 啾休 媽爹 歐內該 洗媽斯</p>
+  <a class="travel-link-btn" href="https://maps.app.goo.gl/fRTTtBMiCEobzo799?g_st=ic" target="_blank" rel="noopener">🗺️ 在 Google 地圖打開民宿</a>
+ </div>
+
+ <div class="section">
+  <p class="subtitle">藍色的字是「中文空耳」，用我們聽得懂的字去唸日文，說快一點對方就聽得懂。</p>
+  <div id="phrases"></div>
  </div>
 </section>
 
@@ -437,7 +476,7 @@ input,textarea,select{font-size:18px;padding:12px}
   <form id="placeForm">
    <div class="field">
     <label for="pTitle">想去哪裡？寫下名字就好</label>
-    <input id="pTitle" required maxlength="200" placeholder="例如：太宰府天滿宮">
+    <input id="pTitle" required maxlength="200" placeholder="例如：太宰府天滿宮、一蘭拉麵">
    </div>
    <details class="more-options" id="moreOptions">
    <summary>更多選項（可以不填）</summary>
@@ -486,6 +525,15 @@ input,textarea,select{font-size:18px;padding:12px}
  </div>
 </div>
 
+<div class="ph-full" id="phFull">
+ <div class="ph-full-zh" id="phFullZh"></div>
+ <div class="ph-full-ja" id="phFullJa"></div>
+ <div class="ph-full-ja" id="phFullExtra" style="font-size:clamp(26px,7vw,40px);margin-top:18px"></div>
+ <div class="ph-full-kr" id="phFullKr"></div>
+ <div class="ph-full-ro" id="phFullRo"></div>
+ <button class="btn light" id="phClose">關閉</button>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -517,10 +565,10 @@ let previewUrl=null;
 let toastTimer;
 
 const dayInfo=[
-  {title:"抵達福岡",date:"12/21",image:"./IMG_7909.jpeg"},
-  {title:"太宰府走走",date:"12/22",image:"./IMG_7913.jpeg"},
-  {title:"高千穗、阿蘇火山一日遊",date:"12/23",image:"./IMG_7911.jpeg"},
-  {title:"買買買，買完回家",date:"12/24",image:"./IMG_7912.jpeg"}
+  {title:"抵達福岡，下午取車",date:"12/21",image:"./IMG_7909.jpeg"},
+  {title:"太宰府天滿宮",date:"12/22",image:"./IMG_7913.jpeg"},
+  {title:"阿蘇＋高千穗一日遊",date:"12/23",image:"./IMG_7911.jpeg"},
+  {title:"球具、伴手禮、回家",date:"12/24",image:"./IMG_7912.jpeg"}
 ];
 
 function toast(message){
@@ -558,7 +606,7 @@ function showPage(name){
   preparation:"行前準備",
   orders:"機票＆訂單",
   weather:"福岡天氣",
-  transport:"交通地圖"
+  transport:"日文會話"
  })[name];
  window.scrollTo(0,0);
  if(name==="preparation")loadPrep();
@@ -1144,6 +1192,343 @@ async function loadWeather(){
 }
 
 $("refreshWeather").onclick=loadWeather;
+
+const PHRASES=[
+ {
+  "g": "🚕 搭計程車",
+  "l": [
+   [
+    "請載我們到民宿",
+    "この住所までお願いします。",
+    "Kono jūsho made onegai shimasu.",
+    "摳諾 啾休 媽爹 歐內該 洗媽斯",
+    "福岡県福岡市中央区梅光園 2-9-10"
+   ],
+   [
+    "請到博多車站",
+    "博多駅までお願いします。",
+    "Hakata-eki made onegai shimasu.",
+    "哈咖他 欸基 媽爹 歐內該 洗媽斯",
+    ""
+   ],
+   [
+    "請到福岡機場國際線航廈",
+    "福岡空港の国際線ターミナルまでお願いします。",
+    "Fukuoka kūkō no kokusaisen tāminaru made onegai shimasu.",
+    "夫苦歐咖 哭摳 諾 摳苦賽恩 踏咪那嚕 媽爹 歐內該 洗媽斯",
+    ""
+   ],
+   [
+    "我們有五個人，行李很多",
+    "五人で、荷物が多いです。",
+    "Gonin de, nimotsu ga ōi desu.",
+    "狗寧 爹，尼摸粗 嘎 歐伊 爹斯",
+    ""
+   ],
+   [
+    "行李可以放後車廂嗎？",
+    "トランクに荷物を入れてもいいですか？",
+    "Toranku ni nimotsu o irete mo ii desu ka?",
+    "偷蘭苦 尼 尼摸ㄘ 歐 伊勒貼 摸 伊爹四咖",
+    ""
+   ],
+   [
+    "可以刷卡嗎？",
+    "クレジットカードは使えますか？",
+    "Kurejitto kādo wa tsukaemasu ka?",
+    "苦勒基偷 咖多 哇 粗咖欸媽斯 咖",
+    ""
+   ],
+   [
+    "我在這裡下車",
+    "ここで降ります。",
+    "Koko de orimasu.",
+    "摳摳 爹 歐里媽斯",
+    ""
+   ]
+  ]
+ },
+ {
+  "g": "🍜 餐廳",
+  "l": [
+   [
+    "五位",
+    "五人です。",
+    "Gonin desu.",
+    "狗寧 爹斯",
+    ""
+   ],
+   [
+    "我們沒有預約，還有位子嗎？",
+    "予約していません。席はありますか？",
+    "Yoyaku shite imasen. Seki wa arimasuka?",
+    "唷呀苦 洗貼 伊媽森。塞基 哇 阿里媽四咖",
+    ""
+   ],
+   [
+    "我們有預約",
+    "予約しています。",
+    "Yoyaku shite imasu.",
+    "唷呀苦 洗貼 伊媽斯",
+    ""
+   ],
+   [
+    "請給我菜單",
+    "メニューをお願いします。",
+    "Menyū o onegai shimasu.",
+    "妹妞 歐 歐內該 洗媽斯",
+    ""
+   ],
+   [
+    "有中文菜單嗎？",
+    "中国語のメニューはありますか？",
+    "Chūgokugo no menyū wa arimasuka?",
+    "啾狗苦狗 諾 妹妞 哇 阿里媽四咖",
+    ""
+   ],
+   [
+    "請給我這個",
+    "これをください。",
+    "Kore o kudasai.",
+    "摳勒 歐 苦搭賽",
+    ""
+   ],
+   [
+    "請給我水",
+    "お水をお願いします。",
+    "O-mizu oonegai shimasu.",
+    "歐 蜜汁 歐內該 洗媽斯",
+    ""
+   ],
+   [
+    "請結帳",
+    "お会計をお願いします。",
+    "O-kaikei oonegai shimasu.",
+    "歐 咖伊ㄎㄟ 歐內該 洗媽斯",
+    ""
+   ],
+   [
+    "謝謝招待",
+    "ごちそうさまでした。",
+    "Gochisōsama deshita.",
+    "狗七搜沙媽 爹洗他",
+    ""
+   ]
+  ]
+ },
+ {
+  "g": "🛍️ 購物與球具店",
+  "l": [
+   [
+    "請問這個可以免稅嗎？",
+    "これは免税できますか？",
+    "Kore wa menzei dekimasu ka?",
+    "摳勒 哇 悶賊 爹ㄎㄧ媽四咖",
+    ""
+   ],
+   [
+    "多少錢？",
+    "いくらですか？",
+    "Ikura desuka?",
+    "伊苦啦 爹四咖",
+    ""
+   ],
+   [
+    "我在找高爾夫球桿",
+    "ゴルフクラブを探しています。",
+    "Gorufu kurabu o sagashite imasu.",
+    "狗嚕夫 苦啦布 歐 撒嘎洗貼 伊媽斯",
+    ""
+   ],
+   [
+    "可以試打嗎？",
+    "試打できますか？",
+    "Shida dekimasu ka?",
+    "洗搭 爹ㄎㄧ媽四咖",
+    ""
+   ],
+   [
+    "有其他尺寸嗎？",
+    "他のサイズはありますか？",
+    "Hoka no saizu wa arimasu ka?",
+    "吼咖 諾 賽茲 哇 阿里媽四咖",
+    ""
+   ],
+   [
+    "有其他顏色嗎？",
+    "他の色はありますか？",
+    "Hoka no iro wa arimasuka?",
+    "吼咖 諾 伊摟 哇 阿里媽四咖",
+    ""
+   ],
+   [
+    "可以寄到飯店嗎？",
+    "ホテルまで配送できますか？",
+    "Hoteru made haisō dekimasu ka?",
+    "吼貼嚕 媽爹 哈伊搜 爹ㄎㄧ媽四咖",
+    ""
+   ]
+  ]
+ },
+ {
+  "g": "🚗 租車、加油、停車",
+  "l": [
+   [
+    "我有預約",
+    "予約しています。",
+    "Yoyaku shite imasu.",
+    "唷呀苦 洗貼 姨媽斯",
+    ""
+   ],
+   [
+    "請加滿油",
+    "満タンでお願いします。",
+    "Mantan de onegai shimasu.",
+    "滿當 爹 歐內該 洗媽斯",
+    ""
+   ],
+   [
+    "這裡可以停車嗎？",
+    "ここに駐車できますか？",
+    "Koko ni chūsha dekimasu ka?",
+    "摳摳 尼 啾夏 爹ㄎㄧ媽四咖",
+    ""
+   ],
+   [
+    "車子故障了，可以幫我嗎？",
+    "車が故障しました。助けていただけますか？",
+    "Kuruma ga koshō shimashita. Tasukete itadakemasu ka?",
+    "苦嚕媽 嘎 摳秀 洗媽洗他。他斯開貼 依搭搭ㄎㄟ媽四咖",
+    ""
+   ],
+   [
+    "發生車禍了，請幫我報警",
+    "事故が起きました。警察を呼んでください。",
+    "Jiko ga okimashita. Keisatsu o yonde kudasai.",
+    "基摳 嘎 歐基媽洗他。開沙粗 歐 唷嗯爹 苦搭賽",
+    ""
+   ]
+  ]
+ },
+ {
+  "g": "🆘 求助與身體不舒服",
+  "l": [
+   [
+    "幫我一下",
+    "助けてください。",
+    "Tasukete kudasai.",
+    "他斯ㄎㄟ貼 苦搭賽",
+    ""
+   ],
+   [
+    "請叫救護車",
+    "救急車を呼んでください。",
+    "Kyūkyūsha o yonde kudasai.",
+    "球球夏 歐 唷嗯爹 苦搭賽",
+    ""
+   ],
+   [
+    "我不舒服",
+    "具合が悪いです。",
+    "Guai ga warui desu.",
+    "古阿伊 嘎 哇嚕伊 爹斯",
+    ""
+   ],
+   [
+    "附近有醫院嗎？",
+    "近くに病院はありますか？",
+    "Chikaku ni byōin wa arimasu ka?",
+    "七咖苦 你 飆音 哇 阿里媽四咖",
+    ""
+   ],
+   [
+    "附近有藥局嗎？",
+    "近くに薬局はありますか？",
+    "Chikaku ni yakkyoku wa arimasu ka?",
+    "七咖苦 你 呀恐苦 哇 阿里媽四咖",
+    ""
+   ],
+   [
+    "我迷路了",
+    "道に迷いました。",
+    "Michi nimayoi mashita.",
+    "咪七 你媽唷 伊媽洗他",
+    ""
+   ],
+   [
+    "我的錢包不見了",
+    "財布をなくしました。",
+    "Saifu o nakushimashita.",
+    "賽夫 歐 那苦洗媽洗他",
+    ""
+   ]
+  ]
+ },
+ {
+  "g": "💬 隨時可以用",
+  "l": [
+   [
+    "我不會說日文",
+    "日本語は話せません。",
+    "Nihongo wa hanasemasen.",
+    "你吼狗 哇 蛤那些媽誰",
+    ""
+   ],
+   [
+    "請說慢一點",
+    "ゆっくり話してください。",
+    "Yukkuri hanashite kudasai.",
+    "優苦里 蛤那洗貼 苦搭賽",
+    ""
+   ],
+   [
+    "請問廁所在哪裡？",
+    "トイレはどこですか？",
+    "Toire wa doko desu ka?",
+    "偷衣勒 哇 都摳 爹斯 咖",
+    ""
+   ],
+   [
+    "請問這裡要怎麼去？（指著地圖）",
+    "ここへはどう行けばいいですか？",
+    "Koko e wa dō ikeba iidesuka?",
+    "摳摳 欸 哇 都 依ㄎㄟ巴 伊爹斯咖",
+    ""
+   ]
+  ]
+ }
+];
+
+function renderPhrases(){
+ const box=$("phrases");
+ if(!box)return;
+ box.innerHTML=PHRASES.map((grp,gi)=>`
+  <div class="ph-group">
+   <h3>${esc(grp.g)}</h3>
+   <div class="ph-list">${grp.l.map((p,pi)=>`
+    <button class="ph-btn" data-ph="${gi}-${pi}">
+     <span class="ph-zh">${esc(p[0])}</span>
+     <span class="ph-ja">${esc(p[1])}</span>
+     <span class="ph-ro">${esc(p[2])}</span>
+     <span class="ph-kr">🗣️ ${esc(p[3])}</span>
+    </button>`).join("")}</div>
+  </div>`).join("");
+ box.querySelectorAll("[data-ph]").forEach(b=>{
+  b.onclick=()=>{
+   const [gi,pi]=b.dataset.ph.split("-").map(Number);
+   const p=PHRASES[gi].l[pi];
+   $("phFullZh").textContent=p[0];
+   $("phFullJa").textContent=p[1];
+   $("phFullKr").textContent=p[3];
+   $("phFullRo").textContent=p[2];
+   $("phFullExtra").textContent=p[4]||"";
+   $("phFull").classList.add("open");
+  };
+ });
+}
+$("phClose").onclick=()=>$("phFull").classList.remove("open");
+$("phFull").onclick=e=>{if(e.target===$("phFull"))$("phFull").classList.remove("open");};
+renderPhrases();
 
 $("loginToggle").onclick=()=>{
  $("loginPanel").classList.toggle("open");
